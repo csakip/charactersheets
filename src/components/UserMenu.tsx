@@ -65,7 +65,7 @@ export default function UserMenu() {
         aria-label='Felhasználói menü'
         text
         size='small'
-        className='p-0'
+        className='p-0 w-1rem'
         tooltip='Felhasználói menü'
         onClick={(event) => menu.current?.toggle(event)}
       />
