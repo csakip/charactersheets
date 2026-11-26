@@ -30,6 +30,16 @@ export async function logout() {
   }
 }
 
+export async function changePassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    console.error("Error changing password:", error.message);
+  } else {
+    console.info("Password successfully changed");
+  }
+  return { error };
+}
+
 export const saveRoom = async (room) => {
   if (room.name.trim() === "") return 0;
   try {

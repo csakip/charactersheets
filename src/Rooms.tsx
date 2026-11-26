@@ -15,10 +15,11 @@ import BladesCharacterSheetPage from "./charSheets/BladesCharacterSheetPage";
 import SWCharacterSheetPage from "./charSheets/SWCharacterSheetPage";
 import WoDuCharacterSheetPage from "./charSheets/WoDuCharacterSheetPage";
 import CharacterSheetList from "./components/CharacterSheetList";
+import UserMenu from "./components/UserMenu";
 import NewCharacterDialog from "./components/NewCharacterDialog";
 import { woduAttributes, Charsheet, systems } from "./constants";
 import { useStore } from "./store";
-import { logout, saveRoom, supabase } from "./supabase";
+import { saveRoom, supabase } from "./supabase";
 import { createCharacter } from "./utils";
 import MoShCharacterSheetPage from "./charSheets/MoShCharacterSheetPage";
 import ImageCharacterSheetPage from "./charSheets/ImageCharacterSheetPage";
@@ -264,9 +265,9 @@ function Rooms() {
                 />
               </TabPanel>
             </TabView>
-            <Button text className='p-0 align-self-start mt-auto flex-shrink-0' size='small' onClick={logout}>
-              Kijelentkezés
-            </Button>
+            <div className='mt-auto align-self-start'>
+              <UserMenu />
+            </div>
           </div>
         </div>
         <div className='flex-1'>

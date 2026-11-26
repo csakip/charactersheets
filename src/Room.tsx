@@ -10,11 +10,12 @@ import BladesCharacterSheetPage from "./charSheets/BladesCharacterSheetPage";
 import SWCharacterSheetPage from "./charSheets/SWCharacterSheetPage";
 import WoDuCharacterSheetPage from "./charSheets/WoDuCharacterSheetPage";
 import CharacterSheetList from "./components/CharacterSheetList";
+import UserMenu from "./components/UserMenu";
 import InputDialog from "./components/InputDialog";
 import NewCharacterDialog from "./components/NewCharacterDialog";
 import { woduAttributes, Charsheet, Room, systems, MothershipData } from "./constants";
 import { useStore } from "./store";
-import { deleteRoom, logout, supabase } from "./supabase";
+import { deleteRoom, supabase } from "./supabase";
 import { createCharacter, getShortName, shortenName } from "./utils";
 import RoomNotesPage from "./charSheets/RoomNotesPage";
 import { MenuItem } from "primereact/menuitem";
@@ -335,9 +336,9 @@ function RoomPage() {
                   onClick={() => setShowBiomonitor(!showBiomonitor)}></Button>
               )}
 
-              <Button text className='p-0 align-self-start mt-auto' size='small' onClick={logout}>
-                Kijelentkezés
-              </Button>
+              <div className='mt-auto align-self-start'>
+                <UserMenu />
+              </div>
             </div>
           </div>
         </div>

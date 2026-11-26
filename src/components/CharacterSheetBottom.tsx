@@ -103,7 +103,7 @@ export default function CharacterSheetBottom({
       <ConfirmDialog
         visible={showExitRoomConfirm}
         onHide={() => setShowExitRoomConfirm(false)}
-        message='Biztosan kilépsz a szobából?'
+        message='Biztosan kilépteted a karaktert a szobából?'
         header='Megerősítés'
         icon='pi pi-exclamation-circle'
         accept={handleExitRoom}
