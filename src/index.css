@@ -164,7 +164,12 @@ input[type="number"] {
   flex-direction: column;
   /* justify-content: center; */
   color: #000;
-  box-shadow: inset 0 2px #fff, inset 0 -2px #d7d7d7, inset 2px 0 #d7d7d7, inset -2px 0 #d7d7d7, 1px 3px 2px 1px #0003;
+  box-shadow:
+    inset 0 2px #fff,
+    inset 0 -2px #d7d7d7,
+    inset 2px 0 #d7d7d7,
+    inset -2px 0 #d7d7d7,
+    1px 3px 2px 1px #0003;
   font-weight: bold;
 }
 
@@ -212,12 +217,22 @@ input[type="number"] {
 
 .die.wild {
   background-color: #67eb5b;
-  box-shadow: inset 0 2px #aff8a8, inset 0 -2px #52bb49, inset 2px 0 #8ee686, inset -2px 0 #52bb49, 1px 3px 2px 1px #0003;
+  box-shadow:
+    inset 0 2px #aff8a8,
+    inset 0 -2px #52bb49,
+    inset 2px 0 #8ee686,
+    inset -2px 0 #52bb49,
+    1px 3px 2px 1px #0003;
 }
 
 .die.fail {
   background-color: #eb5b5b;
-  box-shadow: inset 0 2px #f8a8a8, inset 0 -2px #bb4949, inset 2px 0 #e68686, inset -2px 0 #bb4949, 1px 3px 2px 1px #0003;
+  box-shadow:
+    inset 0 2px #f8a8a8,
+    inset 0 -2px #bb4949,
+    inset 2px 0 #e68686,
+    inset -2px 0 #bb4949,
+    1px 3px 2px 1px #0003;
 }
 
 /* End Dice display */
@@ -402,4 +417,135 @@ input[type="number"] {
 .arrow__head {
   stroke: var(--surface-200);
   fill: var(--surface-200);
+}
+
+.image-page {
+  .charsheet-image-container {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    zoom: 1;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+
+  .floating-input-box {
+    transform-origin: center;
+    padding: 0.25rem;
+
+    &.editable {
+      background-color: #05ffff4d;
+      outline: 1px solid #aaa;
+
+      &.selected {
+        background-color: #05ff8663;
+      }
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="checkbox"],
+    textarea {
+      background-color: transparent;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      resize: none;
+      border: none;
+      color: #3232c9;
+      scrollbar-width: thin;
+      scrollbar-color: #0003 transparent;
+      font-family: "Playpen Sans", sans-serif;
+      scroll-behavior: auto;
+      /* transition: outline 0.3s ease-in-out;
+      outline: 2px solid transparent; */
+      border-radius: 2px;
+
+      &.editable {
+        pointer-events: none;
+        user-select: none;
+      }
+
+      &:focus {
+        outline: 1px solid #bbb9;
+      }
+
+      &.xlarge {
+        font-size: 2.1rem;
+      }
+
+      &.large {
+        font-size: 1.4rem;
+      }
+
+      &.medium {
+        font-size: 1rem;
+      }
+
+      &.small {
+        font-size: 0.8rem;
+      }
+
+      &.text-center {
+        text-align: center;
+      }
+    }
+
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border: none;
+      background-color: transparent;
+      flex-shrink: 0;
+
+      &:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 175 175'%3E%3Cpath fill='%233232c9' d='M 32.794089,161.91122 C 29.469429,161.43432 26.576579,160.76436 26.365549,160.42239 C 26.154559,160.08042 25.176779,158.5149 24.192749,156.94348 C 21.427089,152.52688 19.497019,147.75612 16.390399,137.65776 C 10.852619,119.65656 9.7749886,114.97575 10.516179,112.14146 C 11.660659,107.76492 21.583229,101.58029 27.762199,101.39215 C 32.747589,101.24036 33.327579,101.66963 36.227899,107.65776 C 37.940389,111.19348 40.451119,116.81848 41.807249,120.15776 C 43.163389,123.49705 45.148099,126.22919 46.217729,126.22919 C 47.287379,126.22919 51.317249,121.24705 55.173029,115.15776 C 59.028759,109.06848 62.790489,103.40299 63.532319,102.56778 C 64.274099,101.73258 65.708629,99.482576 66.720059,97.567776 C 71.057049,89.357216 106.19199,41.165186 116.64725,29.086326 C 119.0276,26.336326 120.97668,23.610756 120.97852,23.029486 C 120.9804,22.448216 124.35688,19.786256 128.48188,17.113976 C 134.11798,13.462776 138.1145,12.053496 144.56316,11.443296 C 156.48676,10.315056 157.61092,11.397016 152.58973,19.168716 C 150.33465,22.659096 147.27015,26.800616 145.77976,28.372046 C 144.28938,29.943476 139.868,35.407756 135.95449,40.514896 C 132.04099,45.622046 128.13513,50.443476 127.27482,51.229186 C 126.41448,52.014896 124.19549,54.907756 122.34365,57.657756 C 120.4918,60.407756 118.62428,62.979186 118.19356,63.372046 C 114.45853,66.778826 74.376389,122.57329 70.985159,129.08633 C 69.962359,131.05062 68.739679,132.97919 68.268019,133.37205 C 67.796379,133.7649 63.687199,139.68996 59.136559,146.53886 C 54.585979,153.3877 50.170819,159.41898 49.325199,159.94159 C 46.225289,161.85743 38.683949,162.75595 32.794119,161.91118 L 32.794089,161.91122 z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+      }
+    }
+    /* input:hover,
+    textarea:hover {
+      outline: 2px solid #1ac8db55;
+      border-radius: 20px;
+    } */
+
+    .corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #7777;
+      cursor: grab;
+    }
+
+    .top-left {
+      top: 0px;
+      left: 0px;
+    }
+    .top-right {
+      top: 0px;
+      right: 0px;
+    }
+    .bottom-left {
+      bottom: 0px;
+      left: 0px;
+    }
+    .bottom-right {
+      bottom: 0px;
+      right: 0px;
+    }
+  }
+}
+
+.floating-tools {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
 }

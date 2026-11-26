@@ -1,6 +1,16 @@
 export const woduAttributes = [{ label: "ERŐ" }, { label: "INT" }, { label: "ÜGY" }, { label: "BÖL" }, { label: "EGS" }, { label: "KAR" }];
 
-export const woduSkills = ["Atlétika", "Éberség", "Megtévesztés", "Rejtélyfejtés", "Gyógyítás", "Parancsnoklás", "Mágiaismeret", "Lopakodás", "Túlélés"];
+export const woduSkills = [
+  "Atlétika",
+  "Éberség",
+  "Megtévesztés",
+  "Rejtélyfejtés",
+  "Gyógyítás",
+  "Parancsnoklás",
+  "Mágiaismeret",
+  "Lopakodás",
+  "Túlélés",
+];
 
 export const woduAbilities = [
   {
@@ -83,11 +93,13 @@ export type Room = {
   settings: { [key: string]: any };
 };
 
+export type CharacterData = WoduData | BladesData | StarWarsData | MothershipData | CairnData;
+
 export type Charsheet = {
   id?: number;
   user_id: string;
   system: string;
-  data: WoduData | BladesData | StarWarsData | MothershipData;
+  data: CharacterData;
   created_at?: string;
   updated_at?: string;
   rooms_charsheets?: { room_id: number }[];
@@ -412,7 +424,7 @@ export const mothershipSkillConnections = [
   ],
 ];
 
-export function emptyMothershipData(newPlayerName): MothershipData {
+export function emptyMothershipData(newPlayerName: string): MothershipData {
   return {
     playerName: newPlayerName,
     name: "",
@@ -567,7 +579,18 @@ export const starWarsAttributesAndSkills = [
   },
   {
     name: "ÉRZÉKELÉS",
-    skills: ["Alkudozás", "Parancsnoklás", "Szélhámosság", "Hamisítás", "Szerencsejáték", "Rejtőzés", "Adatgyűjtés", "Meggyőzés", "Fürkészés", "Lopakodás"],
+    skills: [
+      "Alkudozás",
+      "Parancsnoklás",
+      "Szélhámosság",
+      "Hamisítás",
+      "Szerencsejáték",
+      "Rejtőzés",
+      "Adatgyűjtés",
+      "Meggyőzés",
+      "Fürkészés",
+      "Lopakodás",
+    ],
   },
   {
     name: "ERŐ",
@@ -598,7 +621,7 @@ export const starWarsAttributesAndSkills = [
   },
 ];
 
-export function emptyStarWarsData(newPlayerName): StarWarsData {
+export function emptyStarWarsData(newPlayerName: string): StarWarsData {
   return {
     playerName: newPlayerName,
     name: "",
@@ -642,9 +665,80 @@ export function emptyStarWarsData(newPlayerName): StarWarsData {
   };
 }
 
+export type CairnInventoryItem = {
+  name: string;
+  uses: number;
+  usesLabel: string;
+  damage: number;
+  armor: number;
+  notes: string;
+  bulky: boolean;
+  petty: boolean;
+  fatigue: boolean;
+  transport: boolean;
+};
+
+export type CairnTransport = { name: string; capacity: number; notes: string };
+
+export type CairnData = {
+  id?: number;
+  playerName: string;
+  name: string;
+  background: string;
+  maxAttributes: { str: number; dex: number; wil: number; hp: number };
+  attributes: { str: number; dex: number; wil: number; hp: number };
+  age: number;
+  traits: string;
+  inventory: CairnInventoryItem[];
+  bonds: string;
+  omens: string;
+  deprived: boolean;
+  armor: number;
+  notes1: string;
+  notes2: string;
+  notes3: string;
+  scars: string[];
+  gold: number;
+  transport?: CairnTransport;
+};
+
+export function emptyCairnData(newPlayerName: string): CairnData {
+  return {
+    playerName: newPlayerName,
+    name: "",
+    background: "",
+    maxAttributes: { str: 0, dex: 0, wil: 0, hp: 0 },
+    attributes: { str: 0, dex: 0, wil: 0, hp: 0 },
+    age: 0,
+    traits: "",
+    inventory: [],
+    bonds: "",
+    omens: "",
+    deprived: false,
+    armor: 0,
+    notes1: "",
+    notes2: "",
+    notes3: "",
+    scars: [],
+    gold: 0,
+    transport: undefined,
+  };
+}
+
+export type inputsOnImageCharacterSheet = {
+  name: string;
+  type: "text" | "multiline" | "numeric" | "checkbox" | "dropdown";
+  x: number;
+  y: number;
+  min?: number;
+  max?: number;
+  tabIndex: number;
+};
+
 export const systems = [
   { label: "World of Dungeons", value: "wodu", shortLabel: "WoDu" },
   { label: "Kések az Éjben", value: "blades", shortLabel: "KaÉ" },
   { label: "Star Wars", value: "starwars", shortLabel: "SW" },
   { label: "Mothership", value: "mosh", shortLabel: "MoSh" },
+  { label: "Cairn", value: "cairn", shortLabel: "Cairn" },
 ];

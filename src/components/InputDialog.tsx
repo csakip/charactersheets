@@ -34,28 +34,18 @@ export default function InputDialog({
       header={title}
       style={{ width: 600 }}
       onShow={() => {
-        document.getElementById("input").focus();
+        document.getElementById("input")!.focus();
       }}
       modal
       footer={
         <div>
           <Button label='Mégse' icon='pi pi-times' onClick={onHide} className='p-button-text' />
-          <Button
-            label='Mehet'
-            icon='pi pi-check'
-            onClick={() => onSave(value)}
-            disabled={!value.trim()}
-          />
+          <Button label='Mehet' icon='pi pi-check' onClick={() => onSave(value!)} disabled={!value!.trim()} />
         </div>
       }>
       <div className='flex flex-column gap-2'>
         <label htmlFor='input'>{content}</label>
-        <InputText
-          id='input'
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && onSave(value)}
-        />
+        <InputText id='input' value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => e.key === "Enter" && onSave(value!)} />
       </div>
     </Dialog>
   );

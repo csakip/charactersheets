@@ -27,7 +27,6 @@ export default function WoDuCharacterSheetPage({
   const user: User = useStore((state) => state.user);
   const isCharacterOwner = loadedCharsheet.user_id === user.id;
   const [editable, setEditable] = useState(isCharacterOwner);
-  console.log("editable", editable, "ischaracterowner", isCharacterOwner, "isroomowner", isRoomOwner);
 
   const charsheetData = charsheet.data as WoduData;
 

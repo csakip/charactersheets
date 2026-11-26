@@ -64,7 +64,13 @@ export default function NewCharacterDialog({
         {!system && (
           <div className='flex flex-column gap-2'>
             <label>Rendszer</label>
-            <Dropdown value={selectedSystem} options={systems} onChange={(e) => setSelectedSystem(e.value)} placeholder='Válassz rendszert!' />
+            <Dropdown
+              value={selectedSystem}
+              options={systems}
+              onChange={(e) => setSelectedSystem(e.value)}
+              placeholder='Válassz rendszert!'
+              scrollHeight='300px'
+            />
           </div>
         )}
         <div className='flex flex-column gap-2'>

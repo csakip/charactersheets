@@ -21,6 +21,7 @@ import { useStore } from "./store";
 import { logout, saveRoom, supabase } from "./supabase";
 import { createCharacter } from "./utils";
 import MoShCharacterSheetPage from "./charSheets/MoShCharacterSheetPage";
+import ImageCharacterSheetPage from "./charSheets/ImageCharacterSheetPage";
 
 function Rooms() {
   const [rooms, setRooms] = useState([]);
@@ -56,7 +57,7 @@ function Rooms() {
           table: "rooms_charsheets",
           // filter: `user_id=eq.${user.id}`,
         },
-        fetchCharsheets
+        fetchCharsheets,
       )
       .on(
         "postgres_changes",
@@ -66,7 +67,7 @@ function Rooms() {
           table: "rooms_charsheets",
           filter: `private=eq.false`,
         },
-        fetchCharsheets
+        fetchCharsheets,
       )
       .subscribe();
 
@@ -84,7 +85,7 @@ function Rooms() {
           // Don't update my own character
           if ((payload.new as Charsheet).user_id === user.id && payload.eventType === "UPDATE") return;
           fetchCharsheets();
-        }
+        },
       )
       .subscribe();
 
@@ -98,7 +99,7 @@ function Rooms() {
           table: "rooms",
           // filter: `user_id=eq.${user.id}`,
         },
-        fetchRooms
+        fetchRooms,
       )
       .on(
         "postgres_changes",
@@ -108,7 +109,7 @@ function Rooms() {
           table: "rooms",
           filter: `private=eq.false`,
         },
-        fetchRooms
+        fetchRooms,
       )
       .subscribe();
 
@@ -294,6 +295,9 @@ function Rooms() {
                 editable={selectedCharsheet.user_id === user.id}
                 updateCharacterDisplay={updateCharacterDisplay}
               />
+            )}
+            {selectedCharsheet && selectedCharsheet.system === "cairn" && (
+              <ImageCharacterSheetPage loadedCharsheet={selectedCharsheet} updateCharacterDisplay={updateCharacterDisplay} isRoomOwner={true} />
             )}
             {!selectedCharsheet && (
               <div className='flex flex-column gap-3 align-items-center justify-content-center h-full'>

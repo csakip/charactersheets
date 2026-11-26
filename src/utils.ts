@@ -1,4 +1,15 @@
-import { BladesData, emptyBladesData, emptyMothershipData, emptyStarWarsData, emptyWoduData, MothershipData, StarWarsData, WoduData } from "./constants";
+import {
+  BladesData,
+  CairnData,
+  emptyBladesData,
+  emptyCairnData,
+  emptyMothershipData,
+  emptyStarWarsData,
+  emptyWoduData,
+  MothershipData,
+  StarWarsData,
+  WoduData,
+} from "./constants";
 import { saveCharsheet } from "./supabase";
 
 export function rollD6() {
@@ -28,8 +39,15 @@ export function isMobile() {
   return window.matchMedia("(max-width: 768px)");
 }
 
-export async function createCharacter(userId: string, selectedSystem: string, newPlayerName: string, rollChecked: boolean, attributes: any, roomId: string | null) {
-  let char: WoduData | BladesData | StarWarsData | MothershipData = null;
+export async function createCharacter(
+  userId: string,
+  selectedSystem: string,
+  newPlayerName: string,
+  rollChecked: boolean,
+  attributes: any,
+  roomId: string | null,
+) {
+  let char: WoduData | BladesData | StarWarsData | MothershipData | CairnData | null = null;
 
   switch (selectedSystem) {
     case "wodu": {
@@ -59,6 +77,10 @@ export async function createCharacter(userId: string, selectedSystem: string, ne
       char = emptyMothershipData(newPlayerName.trim());
       break;
     }
+    case "cairn": {
+      char = emptyCairnData(newPlayerName.trim());
+      break;
+    }
   }
   const id = await saveCharsheet(
     {
@@ -66,7 +88,7 @@ export async function createCharacter(userId: string, selectedSystem: string, ne
       system: selectedSystem,
       data: char,
     },
-    roomId
+    roomId,
   );
   return id;
 }
@@ -81,13 +103,13 @@ export function findParentAttributeAndSkill(
       specs?: { name: string; value: number }[];
     }[];
   }[],
-  specToFind: { name: string; value: number }
+  specToFind: { name: string; value: number },
 ): {
   attribute: { name: string; value: number };
   skill: { name: string; value: number; specs?: { name: string; value: number }[] };
 } | null {
   for (const attribute of attributes) {
-    for (const skill of attribute.skills) {
+    for (const skill of attribute.skills!) {
       if (skill.specs) {
         for (const spec of skill.specs) {
           if (spec.name === specToFind.name && spec.value === specToFind.value) {

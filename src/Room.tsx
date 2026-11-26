@@ -20,6 +20,7 @@ import RoomNotesPage from "./charSheets/RoomNotesPage";
 import { MenuItem } from "primereact/menuitem";
 import MoShCharacterSheetPage from "./charSheets/MoShCharacterSheetPage";
 import { ECGMonitor } from "./components/EcgMonitor";
+import ImageCharacterSheetPage from "./charSheets/ImageCharacterSheetPage";
 
 function RoomPage() {
   const [charsheets, setCharsheets] = useState<Charsheet[]>([]);
@@ -33,13 +34,13 @@ function RoomPage() {
   });
   const toast = useRef<Toast>(null);
   const charsheetsRef = useRef(charsheets); // Store the charsheets array in a ref to avoid stale data
-  const roomMenu = useRef(null);
+  const roomMenu = useRef<Menu>(null);
   const [renameDialogOpen, setRenameDialogOpen] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showBiomonitor, setShowBiomonitor] = useLocalStorageState("wodu-show-biomonitor", {
     defaultValue: true,
   });
-  const user: User = useStore((state) => state.user);
+  const user: User = useStore((state) => state.user)!;
 
   const { roomId } = useParams();
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ function RoomPage() {
           if (payload.eventType === "INSERT" || payload.eventType === "DELETE") {
             fetchCharsheets();
           }
-        }
+        },
       )
       .on(
         "postgres_changes",
@@ -90,7 +91,7 @@ function RoomPage() {
               setCharsheets([...charsheetsRef.current.filter((p) => p.id !== payload.old.id)]);
             }
           }
-        }
+        },
       )
       .subscribe();
 
@@ -147,7 +148,7 @@ function RoomPage() {
   }) => {
     if (playerName.trim()) {
       if (type === "character") {
-        const id = await createCharacter(user.id, system, playerName.trim(), rollChecked, woduAttributes, roomId);
+        const id = await createCharacter(user.id, system!, playerName.trim(), rollChecked!, woduAttributes, roomId!);
         setSelectedCharsheetId(id);
       }
       fetchCharsheets();
@@ -186,20 +187,20 @@ function RoomPage() {
   function toggleRoomPrivate() {
     supabase
       .from("rooms")
-      .update({ private: !room.private })
+      .update({ private: !room!.private })
       .eq("id", roomId)
       .then(() => {
         fetchRoom();
         toast.current?.show({
           severity: "success",
           summary: "Szoba beállítások frissítve",
-          detail: `A szoba most ${room.private ? "nyilvános." : "privát."}`,
+          detail: `A szoba most ${room!.private ? "nyilvános." : "privát."}`,
         });
       });
   }
 
   function toggleRoomSetting(setting: string) {
-    const newSettings = { ...room.settings, [setting]: !room.settings[setting] };
+    const newSettings = { ...room!.settings, [setting]: !room!.settings[setting] };
     supabase
       .from("rooms")
       .update({ settings: newSettings })
@@ -216,7 +217,7 @@ function RoomPage() {
 
   const selectedCharacter = charsheets.find((c) => c.id === selectedCharsheetId);
 
-  if (!room) return <></>;
+  if (!room || !system) return <></>;
 
   const menuItems: MenuItem[] = [
     {
@@ -305,7 +306,7 @@ function RoomPage() {
                     text
                     size='small'
                     pt={{ root: { className: "p-0 w-1" }, icon: { className: "text-400" } }}
-                    onClick={(event) => roomMenu.current.toggle(event)}></Button>
+                    onClick={(event) => roomMenu.current?.toggle(event)}></Button>
                 </>
               )}
             </div>
@@ -391,9 +392,17 @@ function RoomPage() {
                     updateCharacterDisplay={updateCharacterDisplay}
                   />
                 )}
+                {system.value === "cairn" && (
+                  <ImageCharacterSheetPage
+                    loadedCharsheet={charsheets.find((c) => c.id === selectedCharsheetId)}
+                    editable={user.id === selectedCharacter.user_id || room.user_id === user.id}
+                    updateCharacterDisplay={updateCharacterDisplay}
+                    roomSettings={room.settings}
+                  />
+                )}
               </>
             ) : selectedCharsheetId === -1 ? (
-              <RoomNotesPage roomId={roomId} user={user} />
+              <RoomNotesPage roomId={roomId!} user={user} />
             ) : (
               <div className='flex align-items-center justify-content-center flex-1'>
                 <Button onClick={() => setShowNewCharacterDialog(true)}>Új karakter létrehozása</Button>
@@ -406,7 +415,7 @@ function RoomPage() {
         visible={showNewCharacterDialog}
         onHide={() => setShowNewCharacterDialog(false)}
         onSave={createCharacterWithName}
-        system={system.value}
+        system={system!.value}
       />
 
       <InputDialog
